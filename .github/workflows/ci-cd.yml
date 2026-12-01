@@ -38,7 +38,8 @@ jobs:
       - name: Scan kerentanan (Trivy)
         uses: aquasecurity/trivy-action@master
         with:
-          input: image.tar
+          scan-type: image
+          image-ref: image.tar
           severity: CRITICAL,HIGH
           exit-code: "1"
           ignore-unfixed: true
@@ -73,6 +74,3 @@ jobs:
           docker tag $LOCAL_IMAGE $REMOTE_IMAGE:latest
           docker push $REMOTE_IMAGE:${{ github.sha }}
           docker push $REMOTE_IMAGE:latest
-
-
-
